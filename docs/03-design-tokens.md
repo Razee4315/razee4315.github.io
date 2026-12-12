@@ -10,17 +10,18 @@ Mirrored as custom properties in `assets/site.css` `:root`. No value may appear 
 | --ink | #141414 | text, primary button |
 | --stone | #6B6860 | muted text (4.7:1 on paper). On the roost it is #5C5A52 (5.4:1 on --roost) |
 | --rule | rgba(20,20,20,.14) | hairlines on paper |
+| Hero description | #474941 | secondary text on paper |
 | --card | #FBFAF6 | speech bubbles |
-| --teal | #246C60 | the one accent on paper: italic "small", button hover, scene focus ring |
+| --teal | #246C60 | the one accent on paper: italic "software.", button hover, scene focus ring |
 | --soil | #0C1F1B | ground under the grass; the catalogue starts on it |
 | --roost | #E5E4D8 | footer |
 | --font | "Bricolage Grotesque" (opsz 12-96, wght 400-800) | body, project names (800) |
 | --serif | "Instrument Serif" 400, with italic | h1, roost heading and letters |
 | --mono | "JetBrains Mono" 500 | codes, labels, buttons, URLs |
 | --s-label / --s-body / --s-lede | 12px / 16px / clamp(1.05rem, 1.4vw, 1.25rem) | |
-| --s-h1 / --s-name | clamp(3.4rem, 5.6vw, 6.4rem) / clamp(2.75rem, 5.2vw, 5rem) | the name is capped so its lockup fits a four-column copy block |
+| --s-h1 / --s-name | clamp(3.65rem, min(6.25vw, 12.6svh), 6.5rem) / clamp(2.75rem, 5.2vw, 5rem) | the name is capped so its lockup fits a four-column copy block |
 | --track-display / --track-label | 0 / 0.08em | Bricolage is already cut tight at display sizes; negative tracking made letters collide |
-| --pad-x | 32px (16px under 700px) | |
+| --pad-x | clamp(32px, 5vw, 88px) or clamp(18px, 5.6vw, 32px) up to 700px | |
 | --max / --gutter | 1440px / 24px | 12 columns; nav, hero, bands and footer all sit on this grid |
 | --nav-clear | 88px | top padding of every full-page section, so its first row clears the floating nav |
 | radius | 0 | everywhere in the interface. Speech bubbles and scene drawings are the only rounded things |
@@ -46,4 +47,4 @@ Set inline on each band as `--bg`, `--fg`, `--hi`. A band uses exactly two colou
 
 ## Scene colours (drawing only, in `assets/birds.js`)
 
-Bark #4A3F35, bark-dark #2E2620, bark-light #6E5E4E. Leaves #7F9464, #3F5A45, #A3B386, #5E7A56, #8FA372. Sun #F3D3A0 and #F6C98A. Birdhouse #E6D8C0 and #CDBB9E.
+Bark #503E33, bark-light #806048. Leaves run from #234D40 through #356249, #4A7951, #729252 and #98AE60 to #C3C776. Sun #F5C883. Birdhouse #F3C788 with a #BD5136 roof. The valley and meadow use lighter greens to keep the animals distinct.

@@ -14,6 +14,10 @@
   if (!scene || !rabbitEl || chickEls.length !== 2) return;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Reapplying the same SVG transform still invalidates style in Chromium.
+  function pose(part, value) {
+    if (part.getAttribute('transform') !== value) part.setAttribute('transform', value);
+  }
   var rand = function (a, b) { return a + Math.random() * (b - a); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var smooth = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -26,9 +30,13 @@
     return options[0][0];
   }
 
-  var W = 0, sceneLeft = 0, sceneTop = 0, T = 0, last = 0, running = false, visible = false;
+  var W = 0, sceneLeft = 0, T = 0, last = 0, running = false, visible = false;
   var pointer = { x: -1e4, y: -1e4, t: -10 };
-  function measure() { var r = scene.getBoundingClientRect(); W = r.width; sceneLeft = r.left; sceneTop = r.top; }
+  var baseline = 0;
+  function measure() {
+    var r = scene.getBoundingClientRect();
+    W = r.width; sceneLeft = r.left; baseline = r.bottom;
+  }
   document.addEventListener('pointermove', function (e) { pointer = { x: e.clientX, y: e.clientY, t: T }; }, { passive: true });
 
   /* ================================================================== RABBIT */
@@ -42,15 +50,18 @@
     ear: [0, 0], earV: [0, 0], earT: 0, noseK: 0, sniff: false, blink: 0, blinkT: rand(1, 3), twitchT: rand(1, 3),
     tailA: 0, tailV: 0, act: null, bout: 0, sinceHop: 0, alert: 0
   };
+  function stacked() {
+    return W <= 960 && (W < 700 || innerHeight > 560);
+  }
   function rabbitRange() {
-    var narrow = W < 700, lo = W * (narrow ? .02 : .04), hi = W * (narrow ? .44 : .38) - R.w;
+    var narrow = stacked(), lo = W * (narrow ? .02 : .11), hi = W * (narrow ? .46 : .64) - R.w;
     return [lo, Math.max(lo + 10, hi)];
   }
   function rabbitStart(act) { act.t = 0; R.act = act; }
   function rabbitHop(big) {
     var range = rabbitRange(), dist = clamp(W * rand(.03, .052), 18, 64) * (big ? 1.35 : 1);
     if (R.x + R.dir * dist > range[1] || R.x + R.dir * dist < range[0]) { R.dir = -R.dir; }
-    rabbitStart({ type: 'hop', dur: big ? .56 : rand(.6, .7), dist: dist, height: (big ? 30 : rand(16, 24)), x0: R.x, pushed: false, landed: false });
+    rabbitStart({ type: 'hop', dur: big ? .56 : rand(.6, .7), dist: dist, height: big ? 44 : rand(21, 31), x0: R.x, pushed: false, landed: false });
   }
   function rabbitNext() {
     if (R.bout > 0) {
@@ -89,8 +100,8 @@
       else if (p < .3) { var k2 = (p - .22) / .08; sy = .87 + .3 * k2; sx = 1.07 - .12 * k2; hind = -6 + 44 * k2; tilt = 4 - 16 * k2; earTarget = -26;
         if (!a.pushed) { a.pushed = true; R.earV[0] -= 230; R.earV[1] -= 180; R.tailV += 300; } }
       else if (p < .8) { var k3 = (p - .3) / .5; lift = a.height * 4 * k3 * (1 - k3); R.x = a.x0 + a.dist * R.dir * k3;
-        sy = 1.12 - .12 * k3; sx = .95 + .05 * k3; tilt = -12 + 26 * k3; hind = 38 - 30 * k3; front = k3 > .45 ? -38 * smooth((k3 - .45) / .55) : 12 * k3; earTarget = -14 + 10 * k3; headT = -6 + 8 * k3; }
-      else { var k4 = (p - .8) / .2; R.x = a.x0 + a.dist * R.dir; sy = .86 + .14 * smooth(k4); sx = 1.08 - .08 * smooth(k4); tilt = 14 * (1 - smooth(k4)); front = -38 * (1 - smooth(k4)); hind = 8 * (1 - k4);
+        sy = 1.12 - .12 * k3; sx = .95 + .05 * k3; tilt = -12 + 26 * k3; hind = 38 - 45 * smooth(k3); front = -36 * Math.sin(k3 * Math.PI); earTarget = -32 + 36 * smooth(k3); headT = -6 + 8 * k3; }
+      else { var k4 = (p - .8) / .2; R.x = a.x0 + a.dist * R.dir; sy = .86 + .14 * smooth(k4); sx = 1.08 - .08 * smooth(k4); tilt = 14 * (1 - smooth(k4)); front = 6 * (1 - smooth(k4)); hind = -7 * (1 - k4);
         if (!a.landed) { a.landed = true; R.earV[0] += 320; R.earV[1] += 260; R.tailV -= 200; } earTarget = 8; }
     } else if (a.type === 'pause') { sy = .96; earTarget = R.startled ? -12 : 2; }
     else if (a.type === 'sniff') { headT = 13 + Math.sin(a.t * 2.2) * 3; R.sniff = true; earTarget = 9; tilt = 3; }
@@ -99,12 +110,12 @@
       if (a.flip && !a.flipped && p > .45) { a.flipped = true; R.dir = -R.dir; }
     }
     else if (a.type === 'tall') { var up = smooth(Math.min(1, a.t / .3)) * (1 - smooth((a.t - a.dur + .3) / .3)); sy = 1 + .1 * up; sx = 1 - .04 * up; tilt = -9 * up; headT = -12 * up; front = 16 * up; earTarget = -10; }
-    else if (a.type === 'groom') { var g = Math.sin(a.t * 9); headT = 20; front = -26 + g * 8; earTarget = 16; tilt = 4; }
+    else if (a.type === 'groom') { var g = Math.sin(a.t * 9); headT = 20; front = -75 + g * 16; earTarget = 16; tilt = 4; }
     else { earTarget = 10; sy = .985; }
     if (p >= 1) { R.act = null; R.lastType = a.type; if (a.type !== 'hop' && a.type !== 'pause') R.sinceHop += a.dur; }
 
     // Cursor nearby: ears prick up and the head turns toward it.
-    var cx = sceneLeft + R.x + R.w / 2, dx = pointer.x - cx, dy = pointer.y - (sceneTop + scene.clientHeight - R.w * .45);
+    var cx = sceneLeft + R.x + R.w / 2, dx = pointer.x - cx, dy = pointer.y - (baseline - R.w * .45);
     if (T - pointer.t < 1.2 && Math.abs(dx) < 170 && Math.abs(dy) < 140) { R.alert = Math.min(1, R.alert + dt * 3); if (a.type !== 'hop') { headT = Math.min(headT, -6); if (Math.sign(dx) !== R.dir && a.type !== 'hop' && Math.random() < dt * 1.2) R.dir = Math.sign(dx) || 1; } }
     else R.alert = Math.max(0, R.alert - dt * .6);
     earTarget -= R.alert * 12;
@@ -118,22 +129,26 @@
     for (var i = 0; i < 2; i++) { var k5 = i ? 120 : 150, c = i ? 9 : 11; R.earV[i] += ((earTarget + (i ? 5 : 0) - R.ear[i]) * k5 - R.earV[i] * c) * dt; R.ear[i] += R.earV[i] * dt; }
     R.tailV += ((0 - R.tailA) * 220 - R.tailV * 12) * dt; R.tailA += R.tailV * dt;
     if ((R.blinkT -= dt) < 0) { R.blink = .12; R.blinkT = rand(2.2, 6); } R.blink -= dt;
+    // A quiet ear swivel in response to nearby motion, independent of the head.
+    if (!R.act || R.act.type !== 'hop') {
+      R.ear[1] += Math.sin(T * 3.8) * .65 * dt * 60;
+    }
     if (R.sniff) R.noseK = Math.max(0, Math.sin(T * 34)) * .22;
     else { if ((R.twitchT -= dt) < 0) { R.twitchT = rand(1.2, 3.4); R.twitchUntil = T + .35; } R.noseK = T < (R.twitchUntil || 0) ? Math.max(0, Math.sin(T * 40)) * .16 : 0; }
   }
   function rabbitDraw() {
     R.el.style.transform = 'translate3d(' + f2(R.x) + 'px,0,0)';
     var fs = Math.sign(R.faceS || 1) * Math.max(.6, Math.abs(R.faceS));
-    R.root.setAttribute('transform', 'translate(0 ' + f2(-R.lift) + ') translate(95 131) scale(' + f2(fs * R.sx) + ' ' + f2(R.sy) + ') rotate(' + f2(R.tilt) + ') translate(-95 -131)');
-    R.shadow.setAttribute('transform', 'translate(95 132) scale(' + f2(Math.max(.5, 1 - R.lift / 70)) + ' 1) translate(-95 -132)');
-    R.head.setAttribute('transform', 'rotate(' + f2(R.headA) + ' 120 84)');
-    R.earF.setAttribute('transform', 'rotate(' + f2(R.ear[0]) + ' 132 60)');
-    R.earB.setAttribute('transform', 'rotate(' + f2(R.ear[1] * .9) + ' 124 61)');
-    R.hind.setAttribute('transform', 'rotate(' + f2(R.hindA) + ' 72 106)');
-    R.front.setAttribute('transform', 'rotate(' + f2(R.frontA) + ' 119 104)');
-    R.tail.setAttribute('transform', 'rotate(' + f2(R.tailA) + ' 52 104)');
-    R.nose.setAttribute('transform', 'translate(156 78) scale(' + f2(1 + R.noseK) + ' ' + f2(1 - R.noseK * .5) + ') translate(-156 -78)');
-    var bl = R.blink > 0; if (bl !== R._bl) { R._bl = bl; R.eye.setAttribute('transform', bl ? 'translate(0 70) scale(1 .12) translate(0 -70)' : ''); }
+    pose(R.root, 'translate(0 ' + f2(-R.lift) + ') translate(95 131) scale(' + f2(fs * R.sx) + ' ' + f2(R.sy) + ') rotate(' + f2(R.tilt) + ') translate(-95 -131)');
+    pose(R.shadow, 'translate(95 132) scale(' + f2(Math.max(.5, 1 - R.lift / 70)) + ' 1) translate(-95 -132)');
+    pose(R.head, 'rotate(' + f2(R.headA) + ' 120 84)');
+    pose(R.earF, 'rotate(' + f2(R.ear[0]) + ' 132 60)');
+    pose(R.earB, 'rotate(' + f2(R.ear[1] * .9) + ' 124 61)');
+    pose(R.hind, 'rotate(' + f2(R.hindA) + ' 72 106)');
+    pose(R.front, 'rotate(' + f2(R.frontA) + ' 119 104)');
+    pose(R.tail, 'rotate(' + f2(R.tailA) + ' 52 104)');
+    pose(R.nose, 'translate(161 78) scale(' + f2(1 + R.noseK) + ' ' + f2(1 - R.noseK * .5) + ') translate(-161 -78)');
+    var bl = R.blink > 0; if (bl !== R._bl) { R._bl = bl; pose(R.eye, bl ? 'translate(0 70) scale(1 .12) translate(0 -70)' : ''); }
   }
 
   /* ================================================================== CHICKS */
@@ -155,7 +170,7 @@
   var chicks = chickEls.map(makeChick);
   chicks[0].other = chicks[1]; chicks[1].other = chicks[0];
   function chickRange(c) {
-    var narrow = W < 700, lo = W * (narrow ? .55 : .57), hi = W * (narrow ? .985 : .965) - c.w;
+    var narrow = stacked(), lo = W * (narrow ? .54 : .75), hi = W * (narrow ? .985 : .97) - c.w;
     return [lo, Math.max(lo + 10, hi)];
   }
   function cx(c) { return c.x + c.w / 2; }
@@ -171,7 +186,7 @@
     return [clamp(c.other.x + keep, r[0], r[1]), r[1]];
   }
   function blocked(c, d) { return d === -side(c) && gap(c) < 1.4 * c.w; }
-  function nearPointer(c, k) { return T - pointer.t < 1.5 && Math.abs(pointer.x - sceneLeft - cx(c)) < k * c.w && Math.abs(pointer.y - (sceneTop + scene.clientHeight - c.w * .6)) < 2.6 * c.w; }
+  function nearPointer(c, k) { return T - pointer.t < 1.5 && Math.abs(pointer.x - sceneLeft - cx(c)) < k * c.w && Math.abs(pointer.y - (baseline - c.w * .6)) < 2.6 * c.w; }
   function chickStart(c, act) { act.t = 0; if (c.act) c.lastType = c.act.type; c.act = act; }
   function heart(c) {
     if (!c.heart.animate) return;
@@ -383,7 +398,7 @@
 
     // Your cursor right on top of an awake chick: it hops back.
     dx = pointer.x - sceneLeft - cx(c);
-    if (T - pointer.t < .3 && Math.abs(dx) < .4 * w && Math.abs(pointer.y - (sceneTop + scene.clientHeight - w * .6)) < .75 * w && c.lift <= 0 && !c.leaping && !is(c, ['dodge', 'nap', 'duck']))
+    if (T - pointer.t < .3 && Math.abs(dx) < .4 * w && Math.abs(pointer.y - (baseline - w * .6)) < .75 * w && c.lift <= 0 && !c.leaping && !is(c, ['dodge', 'nap', 'duck']))
       chickStart(c, { type: 'dodge', away: dx > 0 ? -1 : 1, x0: c.x, dur: .34 });
 
     c.speed = damp(c.speed, target, 9, dt);
@@ -443,27 +458,29 @@
     c.el.style.transform = 'translate3d(' + f2(c.x) + 'px,0,0)';
     if (!!c.leaping !== c._lp) { c._lp = !!c.leaping; c.el.style.zIndex = c.leaping ? 3 : ''; }
     var h = c.lift + c.air, fs = Math.sign(c.faceS || 1) * Math.max(.62, Math.abs(c.faceS));
-    c.flip.setAttribute('transform', 'translate(0 ' + f2(-h) + ') translate(40 76) scale(' + f2(fs) + ' 1) translate(-40 -76)');
-    c.shadow.setAttribute('transform', 'translate(40 76.5) scale(' + f2(Math.max(.45, 1 - h / 110)) + ' 1) translate(-40 -76.5)');
-    c.body.setAttribute('transform', 'translate(0 ' + f2(c.bob + c.sit * 11) + ') translate(40 76) rotate(' + f2(c.tilt + c.shake) + ') scale(' + f2(c.sx) + ' ' + f2(c.sy) + ') translate(-40 -76)');
-    c.head.setAttribute('transform', 'translate(' + f2(c.headX) + ' 0) rotate(' + f2(c.headA) + ' 49 41)');
-    c.wing.setAttribute('transform', 'rotate(' + f2(c.wingA) + ' 42 42) translate(42 42) scale(' + f2(c.wingS) + ') translate(-42 -42)');
-    c.tail.setAttribute('transform', 'rotate(' + f2(c.tailA) + ' 22 43)');
-    c.legs[0].setAttribute('transform', 'rotate(' + f2(c.legA[0]) + ' 35 60)');
-    c.legs[1].setAttribute('transform', 'rotate(' + f2(c.legA[1]) + ' 43 60)');
-    c.beak.setAttribute('transform', 'rotate(' + f2(c.beakA) + ' 64 33)');
-    var bl = c.blink > 0 || c.shut > .5; if (bl !== c._bl) { c._bl = bl; c.eye.setAttribute('transform', bl ? 'translate(0 27) scale(1 .12) translate(0 -27)' : ''); }
+    pose(c.flip, 'translate(0 ' + f2(-h) + ') translate(40 76) scale(' + f2(fs) + ' 1) translate(-40 -76)');
+    pose(c.shadow, 'translate(40 76.5) scale(' + f2(Math.max(.45, 1 - h / 110)) + ' 1) translate(-40 -76.5)');
+    pose(c.body, 'translate(0 ' + f2(c.bob + c.sit * 11) + ') translate(40 76) rotate(' + f2(c.tilt + c.shake) + ') scale(' + f2(c.sx) + ' ' + f2(c.sy) + ') translate(-40 -76)');
+    pose(c.head, 'translate(' + f2(c.headX) + ' 0) rotate(' + f2(c.headA) + ' 49 41)');
+    pose(c.wing, 'rotate(' + f2(c.wingA) + ' 42 42) translate(42 42) scale(' + f2(c.wingS) + ') translate(-42 -42)');
+    pose(c.tail, 'rotate(' + f2(c.tailA) + ' 22 43)');
+    pose(c.legs[0], 'rotate(' + f2(c.legA[0]) + ' 35 60)');
+    pose(c.legs[1], 'rotate(' + f2(c.legA[1]) + ' 43 60)');
+    pose(c.beak, 'rotate(' + f2(c.beakA) + ' 64 33)');
+    var bl = c.blink > 0 || c.shut > .5; if (bl !== c._bl) { c._bl = bl; pose(c.eye, bl ? 'translate(0 27) scale(1 .12) translate(0 -27)' : ''); }
   }
 
   /* ================================================================== loop */
   function place() {
     measure();
     R.w = R.el.offsetWidth; chicks.forEach(function (c) { c.w = c.el.offsetWidth; c.u = c.w / 60; });
-    var rr = rabbitRange(); R.x = clamp(R.x || rr[0] + (rr[1] - rr[0]) * .45, rr[0], rr[1]);
-    chicks.forEach(function (c) { var r = chickRange(c); c.x = clamp(c.x || r[0] + (r[1] - r[0]) * c.home, r[0], r[1]); });
+    var rr = rabbitRange();
+    R.x = rr[0] + (rr[1] - rr[0]) * .43;
+    R.act = null; R.bout = 0;
+    chicks.forEach(function (c) { var r = chickRange(c); c.x = r[0] + (r[1] - r[0]) * c.home; c.act = null; c.leaping = false; });
   }
   function step(dt) {
-    T += dt; measure();
+    T += dt;
     rabbitUpdate(dt); chicks.forEach(function (c) { chickUpdate(c, dt); }); neighbours(dt);
   }
   function draw() { rabbitDraw(); chicks.forEach(chickDraw); }
@@ -480,8 +497,10 @@
     else if (!should) running = false;
   }
   place(); draw();
-  window.addEventListener('resize', function () { place(); if (!running) draw(); }, { passive: true });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; setRunning(); }).observe(scene);
+  window.addEventListener('scroll', function () { if (visible) measure(); }, { passive: true });
+  new ResizeObserver(measure).observe(scene);
+  window.addEventListener('resize', function () { if (W !== scene.clientWidth || R.w !== R.el.offsetWidth) { place(); draw(); } else measure(); }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) measure(); setRunning(); }).observe(scene);
   else { visible = true; setRunning(); }
   document.addEventListener('visibilitychange', setRunning);
 
@@ -495,7 +514,7 @@
   document.addEventListener('flock:tree-landing', function () {
     if (reduce || !running) return;
     chicks.forEach(function (c) {
-      if (!c.act || (is(c, ['peck', 'look', 'preen']) && !c.act.why)) { c.dir = cx(c) > W / 2 ? -1 : 1; chickStart(c, { type: 'look', dur: rand(.9, 1.5), at: 'sky' }); }
+      if (!c.act || (is(c, ['peck', 'look', 'preen']) && !c.act.why)) { c.dir = cx(c) > W * (stacked() ? .5 : .7) ? -1 : 1; chickStart(c, { type: 'look', dur: rand(.9, 1.5), at: 'sky' }); }
     });
     R.alert = 1; R.earV[0] -= 140; R.earV[1] -= 110;
   });

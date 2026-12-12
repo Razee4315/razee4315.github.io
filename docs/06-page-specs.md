@@ -6,11 +6,10 @@
 
 Seven full pages on desktop: the hero, five project spreads and the roost. Every section is at least `100svh` and sits on the same 12-column grid (1440px, 24px gutter, 32px side padding; 16px under 700px).
 
-0. **Nav** (floating, fixed): wren mark and name, jump links to the five bands (the one on screen is underlined; hidden at 960px and under), GitHub. Solid paper with a hairline, no shadow. As wide as the page grid. Hides on the way down, returns on the way up.
-1. **Hero** (exactly the first screen when the window is tall enough). Top row on the grid: eyebrow and h1 on the left, lede and two buttons on the right with the buttons standing on the headline's last baseline. Below it the tree scene takes all the height that is left (at least clamp(320px, 30vw, 520px)), so the grass and the animals meet the fold. 960px and under: the type stacks and the scene is at least clamp(280px, 60vw, 480px).
-   - Eyebrow: "Saqlain Abbas · independent software"
-   - h1: "Five free tools." / "One *small* tree."
-   - Lede: "I'm Saqlain. I make small, open-source apps for everyday annoyances. Pick one below, or click anywhere to set a bird loose."
+0. **Nav** (floating, fixed): wren mark and name, jump links to the five bands (the one on screen is underlined; only All projects remains at 960px and under), GitHub. Solid paper with a hairline, no shadow. As wide as the page grid. Hides on the way down, returns on the way up.
+1. **Hero**. The introduction and controls share a left edge. The tree stands to the right with its roots at 70% of the page width. On narrow screens the tree moves below the copy, except on short landscape screens at least 700px wide. The valley, wildflowers and grass span the page.
+   - h1 reads “I’m Saqlain Abbas.” / “I build *software.*”
+   - The description reads “Small, open-source apps for everyday tasks.”
    - Buttons: "See the tools" (to #catalogue), "Invite a bird" (adds a bird from the birdhouse; at ten it reads "The flock is full").
    - Scene: the tree (click or Enter: one bird plus a leaf shower), a rabbit left of the trunk, a black and a yellow chick right of it, full-width grass on dark soil.
 2. **Catalogue** (#catalogue): five bands, one full page each, in the project's own colours (docs/03). The soil under the grass is the first band's colour, so the tree stands on the catalogue. Each band is a spread:
@@ -47,4 +46,4 @@ No JS or CDN failure: everything visible and static (boot safety net at 2.5s). I
 ## Assets
 - Five share images, copied from each project site and converted to 960×504 WebP (q80), with alt text naming the product.
 - Five project logos inlined as SVG (aria-hidden beside the linked name).
-- Wren rig redrawn from the Paperwren favicon geometry. Tree, leaves, animals, nests, symbols and arrows drawn for this site. Grain: SVG turbulence data URI.
+- Wren rig redrawn from the Paperwren favicon geometry. Tree, leaves, animals, nests, symbols and arrows drawn for this site. The background hills live in `assets/img/valley.svg`. The three typefaces are served locally on the home page, with licenses in `assets/fonts`. Grain: SVG turbulence data URI.

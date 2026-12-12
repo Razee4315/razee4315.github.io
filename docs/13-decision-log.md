@@ -64,6 +64,9 @@
 - ADR-43 (owner feedback) The ten nests greet visitors with HELLO THERE, replacing HELLO RAZEE. Supporting copy: "Ten little nests. A little hello for you." Update the accessible roost label; retain bird-to-nest ownership.
 - Validation: browser checks confirm two clicks produce 24 active falls with the first twelve animations continuing, Enter adds twelve more, rapid clicks cap the pool at 96, all falls finish, and another click reuses twelve slots without growing the pool. All five logo marks inspected together and the Paperwren band checked at 1280px and 375px. At 375px, all ten occupied nests spell HELLO THERE with the updated accessible label and visitor copy, and no horizontal overflow. JavaScript syntax and whitespace checks pass.
 
+- ADR-44 (2026-12-13) Lead with Saqlain and a short introduction to his software. Remove the eyebrow and distant silhouettes. Keep the interactive wren, the ten-bird limit, silent conversations and the five project spreads. The tree now sits beside the introduction on wide screens. Its asymmetric branches support a flowering canopy and a hanging birdhouse. A full-width valley and wildflowers frame the meadow animals. Supersedes the hero layout in ADR-22 and ADR-40.
+- ADR-45 (2026-12-13) Load the home page typefaces and scene locally. The deferred animation libraries enhance the page when available. Reuse the nest drawing, combine foliage by colour and limb, and skip unchanged joint transforms. Cache stationary perches and refresh them on resize, including in reduced motion.
+
 ## Performance and accessibility targets
 LCP < 2.5s (h1 text), CLS < 0.1 (all media sized), INP < 200ms (no work in scroll handlers). Contrast: ink on paper 15.5:1; stone on paper 4.7:1; stone on the roost 5.4:1; band copy 5.2:1 to 17:1 (docs/03). Keyboard: skip link, rows are links, Invite is a button, visible focus everywhere, aria-live bird count, aria-label on split headings, no hover-only content on touch.
 

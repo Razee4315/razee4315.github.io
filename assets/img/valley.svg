@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 260" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#b0bfaa" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#fff3cf" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="pasture" x2=".12" y2="1">
+      <stop stop-color="#b2b888"/>
+      <stop offset=".65" stop-color="#d4d3a8"/>
+      <stop offset="1" stop-color="#939f70"/>
+    </linearGradient>
+    <path id="poplar" d="M0 0l-1-14C-13-16-6-48-6-49Q-4-72 0-74Q5-71 6-47C12-16 6-13 1-13L2 0Z"/>
+    <path id="oak" d="M0 0l-1-13-7-7q-17 1-12-13-7-7 8-12-2-10 10-8 9-8 14 5 10-1 8 10 12 12-5 15-3 6-10 4l-4 6 1 13Z"/>
+    <g id="grove">
+      <use xlink:href="#poplar" transform="translate(9 -1) scale(.95 .9)"/>
+      <use xlink:href="#poplar" transform="translate(27 0) scale(1.2 1.12)"/>
+      <use xlink:href="#poplar" transform="translate(40 2) scale(.86 .64)"/>
+      <use xlink:href="#oak" transform="translate(70 2) scale(.72)"/>
+    </g>
+  </defs>
+  <path fill="url(#haze)" d="M0 44Q66 66 121 59T276 90Q335 106 382 90Q464 61 500 68T588 60Q711 7 763 49Q817 72 868 58Q924 38 992 60L1160 111Q1256 114 1372 61Q1454 28 1505 48L1600 4V260H0Z"/>
+  <path fill="#c6ccb6" opacity=".55" d="M0 99Q99 53 168 93T358 129Q480 121 600 74Q680 43 793 93T1051 124L1240 92Q1322 68 1444 83T1600 56V260H0Z"/>
+  <path fill="#b2bea4" d="M0 95Q110 89 261 129T557 153Q718 135 811 97Q902 67 1051 120T1320 145L1550 93L1600 85V260H0Z"/>
+  <g fill="#91a58c">
+    <use xlink:href="#grove" transform="translate(75 132) scale(.9)"/>
+    <use xlink:href="#oak" transform="translate(182 132) scale(.74)"/>
+    <use xlink:href="#grove" transform="translate(596 139) scale(.63)"/>
+    <use xlink:href="#grove" transform="translate(1497 111) scale(-.9 .85)"/>
+    <path d="M0 105Q186 114 392 167Q486 158 580 137Q701 109 909 154Q1045 187 1222 143T1600 78V260H0Z"/>
+  </g>
+  <path fill="#ccd0a0" d="M0 115Q180 127 330 163T772 191Q937 165 1265 154T1600 125V260H0Z"/>
+  <path fill="url(#pasture)" d="M0 188Q260 214 534 169T1008 155Q1291 189 1600 155V260H0Z"/>
+  <path fill="#f3e7b7" opacity=".65" d="M66 203Q279 201 449 174Q732 139 825 157Q655 151 510 181L317 204ZM1150 190Q1480 179 1600 159V169Z"/>
+  <g fill="#627f66">
+    <use xlink:href="#oak" transform="translate(12 176) scale(1.35)"/>
+    <use xlink:href="#oak" transform="translate(55 188) scale(.86)"/>
+    <use xlink:href="#poplar" transform="translate(1546 169) scale(1.35)"/>
+    <use xlink:href="#poplar" transform="translate(1570 156) scale(1.5 1.8)"/>
+    <use xlink:href="#oak" transform="translate(1598 165) scale(1.34)"/>
+  </g>
+  <path fill="#859662" d="M0 152Q135 214 515 228L1234 208Q1520 190 1600 141V260H0Z"/>
+  <path fill="#a4ad76" d="M0 193Q304 229 813 193Q1078 177 1600 211V260H0Z"/>
+</svg>
