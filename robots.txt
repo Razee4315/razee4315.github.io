@@ -10,3 +10,4 @@ Sitemap: https://razee4315.github.io/coldframe/sitemap.xml
 Sitemap: https://razee4315.github.io/Paperwren/sitemap-index.xml
 Sitemap: https://razee4315.github.io/neurix/sitemap.xml
 Sitemap: https://razee4315.github.io/meet-clean-view/sitemap.xml
+Sitemap: https://razee4315.github.io/mavic3-flight-trainer/sitemap.xml
