@@ -196,6 +196,9 @@ h1, h2, h3, p { margin: 0; }
 .visit { display: inline-flex; align-items: center; gap: 10px; height: 44px; margin-top: 1.9rem; padding: 0 18px; background: var(--fg); color: var(--bg); transition: transform 120ms var(--ease-out); }
 .visit:hover .ico { transform: translateX(4px); }
 .visit:active { transform: scale(.97); }
+/* Straight to the pages people ask for most. */
+.more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; font-size: 14px; }
+.more a { position: relative; padding: 5px 0; }
 .plate { display: block; padding: 10px 10px 0; background: var(--fg); color: var(--bg); }
 .plate img { width: 100%; height: auto; }
 /* With GSAP the still image gives way to a film drawn straight onto the page (assets/films.js). */
@@ -217,8 +220,8 @@ h1, h2, h3, p { margin: 0; }
 .next:hover .ico { transform: translateY(3px); }
 
 /* Wipe underline (docs/05 #4): draws in from the left, leaves to the right. */
-.next::after, .foot-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--dur-wipe) var(--ease-out); }
-.next:hover::after, .next:focus-visible::after, .foot-links a:hover::after, .foot-links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.next::after, .more a::after, .foot-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--dur-wipe) var(--ease-out); }
+.next:hover::after, .next:focus-visible::after, .more a:hover::after, .more a:focus-visible::after, .foot-links a:hover::after, .foot-links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 
 /* ---------- Page turns (assets/turns.js): each band becomes a tall slot with a sticky page inside ----------
    100svh to arrive, --hold to stay, 100svh under the next arrival. */

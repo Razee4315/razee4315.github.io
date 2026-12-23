@@ -79,6 +79,8 @@
 
 - ADR-53 (owner request, 2026-12-23) The hero numbers update themselves. tools/tally.py recounts downloads and stars by the rules of ADR-52 and .github/workflows/tally.yml runs it every Monday (or by hand from the Actions tab). It commits index.html only when a rounded number has grown, never lowers one, changes nothing if any repository cannot be read or the markup has moved, and asks GitHub Pages to rebuild.
 
+- ADR-54 (owner request, 2026-12-23) SEO. Search Console showed 10 of 72 sitemap pages indexed, sitemaps that Google does not fetch from github.io, and a home page with 31 impressions and no clicks in three months. The title and description now say who Saqlain is and what he builds. Structured data covers the site, the profile page, the person and the five apps, with facts only (no ratings). Each project band links to the two or three pages people look for, so Google reaches them in one click instead of two. sitemap.xml adds the shelf projects without a sitemap of their own; robots.txt lists three more project sitemaps. Asset cache version 49.
+
 ## Performance and accessibility targets
 LCP < 2.5s (h1 text), CLS < 0.1 (all media sized), INP < 200ms (no work in scroll handlers). Contrast: ink on paper 15.5:1; stone on paper 4.7:1; stone on the roost 5.4:1; band copy 5.2:1 to 17:1 (docs/03). Keyboard: skip link, rows are links, Invite is a button, visible focus everywhere, aria-live bird count, aria-label on split headings, no hover-only content on touch.
 

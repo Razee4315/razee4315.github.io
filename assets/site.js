@@ -171,7 +171,7 @@
       if (band.classList.contains('is-in')) return;
       band.classList.add('is-in');
       var name = $('.name', band), what = $('.what', band);
-      gsap.to($$('.band-meta, .band-foot, .band-title, .band-shot, .what', band), { opacity: 1, y: 0, duration: .7, stagger: .05, overwrite: true });
+      gsap.to($$('.band-meta, .band-foot, .band-title, .band-shot, .what, .more', band), { opacity: 1, y: 0, duration: .7, stagger: .05, overwrite: true });
       name.classList.add('rising');
       var letters = SplitText.create(name, { type: 'chars', aria: 'none' });
       gsap.from(letters.chars, { yPercent: 118, rotation: 7, transformOrigin: '0% 100%', duration: 1.05, stagger: .035, onComplete: function () { letters.revert(); name.classList.remove('rising'); } });
