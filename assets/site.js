@@ -211,7 +211,8 @@
           .fromTo('.nav', { autoAlpha: 0 }, { autoAlpha: 1, duration: .8 }, 0)
           .from(split.lines, { yPercent: 110, duration: 1.2, stagger: .12 }, .1)
           .fromTo('.lede', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, .45)
-          .fromTo('.actions', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, .6);
+          .fromTo('.actions', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, .6)
+          .fromTo('.tally', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 1.3); // last, once the tree has its leaves
         ScrollTrigger.refresh();
       });
     });

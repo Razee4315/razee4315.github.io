@@ -87,11 +87,17 @@ h1, h2, h3, p { margin: 0; }
 .h1 em { font-style: italic; color: var(--teal); }
 .lede { margin-top: clamp(20px, 3.5svh, 36px); max-width: 38vw; font-size: var(--s-lede); line-height: 1.48; color: #474941; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 3.6svh, 36px); }
+/* Two quiet facts in the corner above the tree; one line under the buttons on small screens. */
+.tally { position: absolute; z-index: 1; top: 100px; right: max(var(--pad-x), calc((100% - var(--max)) / 2)); display: flex; gap: 32px; text-align: right; }
+.tally span { display: grid; gap: 3px; }
+.tally b { font: 400 27px/1 var(--serif); letter-spacing: -.01em; transition: color var(--dur-ui) var(--ease-out); }
+.tally small { font: 500 11px/1.3 var(--mono); letter-spacing: .04em; color: var(--stone); }
+.tally:hover b { color: var(--teal); }
 .feather { width: 19px; height: 19px; stroke-width: 1.85; }
 .btn:hover .feather { transform: translate(1px, -2px) rotate(-12deg); }
 
 /* The ground spans the page. The tree has its own square-ish frame, rooted at 70%. */
-.scene { position: absolute; inset: 84px 0 0; margin: 0; pointer-events: none; }
+.scene { position: absolute; inset: 140px 0 0; margin: 0; pointer-events: none; }
 .scene-art { position: absolute; inset: 0; overflow: clip; }
 /* Three ridges, so the sun can rise behind them and they can part slightly as the cursor moves. */
 .valley { position: absolute; inset: auto 0 0; height: clamp(155px, 25svh, 300px); }
@@ -387,6 +393,9 @@ h1, h2, h3, p { margin: 0; }
   .h1 { font-size: clamp(2.7rem, min(14vw, 8.5svh), 6rem); }
   .lede { max-width: 27rem; margin-top: 18px; }
   .actions { margin-top: 22px; }
+  .tally { position: relative; top: auto; right: auto; width: fit-content; margin: 18px var(--pad-x) 0; gap: 8px 22px; flex-wrap: wrap; text-align: left; }
+  .tally span { display: flex; align-items: baseline; gap: 7px; }
+  .tally b { font-size: 21px; }
   .scene { position: relative; inset: auto; flex: 1; min-height: clamp(260px, 70vw, 480px); margin-top: 12px; }
   .scene-svg { left: 50%; width: 100%; }
   .valley { height: min(27vw, 160px); } .hills { background-size: 155% 100%; }
@@ -423,6 +432,7 @@ h1, h2, h3, p { margin: 0; }
   .nav-end { margin-left: 0; }
   .nav-brand { font-size: 15px; }
   .nav-links a { font-size: 13px; }
+  .tally { gap: 0 12px; margin-top: 10px; } .tally span { gap: 5px; } .tally b { font-size: 18px; } .tally small { font-size: 10px; letter-spacing: 0; }
 }
 @media (max-height: 620px) and (max-width: 520px) {
   .nav { padding-block: 5px; }
@@ -439,6 +449,7 @@ h1, h2, h3, p { margin: 0; }
   .actions { gap: 8px; margin-top: 16px; }
   .actions .btn { padding: 0 10px; gap: 5px; font-size: 10px; height: 42px; }
   .scene { position: absolute; inset: 60px 0 0; min-height: 0; margin: 0; }
+  .tally { display: none; } /* a phone on its side has no quiet corner left */
   .scene-svg { left: 70%; width: 59%; }
   .valley { height: 84px; }
   .meadow { height: 58px; }
