@@ -1,5 +1,7 @@
 # 05 Motion spec
 
+> Updated 2026-12-23 (ADR-46 to ADR-49): growth on load, product films, page turns, roots, shelf wipes and the dusk scene are specified in the decision log. They replace rows 1, 8 and 9 below on wide screens.
+
 > Brought back in line with the built site on 2026-10-03 (ADR-36 to ADR-39). Where this file and the decision log differ, the log wins.
 
 Crafted tier: floor of 9, of which 8 are present. Item 7 (pinned scrub) was removed by the owner in ADR-24 and is deliberately not replaced. Every JS tween runs inside `gsap.matchMedia()` for `(prefers-reduced-motion: no-preference)`; the reduce branch sets end states.

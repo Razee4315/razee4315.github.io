@@ -38,7 +38,7 @@
   var greens = ['#234d40', '#356249', '#4a7951', '#729252', '#98ae60', '#c3c776'];
   function tree(svg) {
     var world = svg.querySelector('[data-world]'), rng = seeded(4315);
-    var perches = [], limbs = [], leafSources = [], active = false;
+    var perches = [], limbs = [], leafSources = [], sprays = [], active = false;
     function path(parent, d, fill, attrs) {
       return el('path', Object.assign({ d: d, fill: fill }, attrs), parent);
     }
@@ -51,10 +51,14 @@
     }
 
     // Light through the upper right of the crown.
-    var sun = el('g', {}, world);
+    // It hangs in its own layer behind the hills, so it can rise from behind them.
+    var back = svg.parentNode.querySelector('[data-back]') || world;
+    var sun = el('g', { 'class': 'sun' }, back);
     el('circle', { cx: 914, cy: 248, r: 190, fill: '#f5c883' }, sun);
     path(sun, 'M738 178q72-134 234-99-156-50-234 99M1054 360l33-43q-11 28-33 43', '#ffdf97');
-    path(sun, 'M960 197q20-10 43-8 26-33 68-10 27-3 42 10l63 6zM1026 215h92l-43 4zM51 364q32-10 61-9 21-21 51-12 17-33 70-14l55 35z', '#fffcf2', { opacity: .78 });
+    [['M960 197q20-10 43-8 26-33 68-10 27-3 42 10l63 6zM1026 215h92l-43 4z', 'a'], ['M51 364q32-10 61-9 21-21 51-12 17-33 70-14l55 35z', 'b']].forEach(function (c) {
+      path(el('g', { 'class': 'cloud cloud-' + c[1] }, back), c[0], '#fffcf2', { opacity: .78 });
+    });
 
     // Each branch is a single articulated group. Perches, leaf clusters and the
     // house inherit its pivot so contact points follow both wind and landings.
@@ -75,6 +79,7 @@
       var fills = greens.map(function () { return ''; }), marks = '', petals = '', buds = '';
       patches.forEach(function (patch) {
         var x = patch[0], y = patch[1], w = patch[2], h = patch[3], tone = patch[4] || 0;
+        sprays.push({ x: x, y: y, limb: g, w: w });
         // Shadow in the heart of each spray, with a broken silhouette at its edge.
         var base = 'M';
         for (var j = 0; j < 30; j++) {
@@ -112,6 +117,7 @@
         }
       });
       var group = el('g', { 'data-foliage': '' }, g);
+      group.bud = patches.reduce(function (c, p) { return [c[0] + p[0] / patches.length, c[1] + p[1] / patches.length]; }, [0, 0]);
       fills.forEach(function (d, i) { if (d) path(group, d, greens[i]); });
       ink(group, marks, '#17372e', 1.25, .36);
       if (petals) { path(group, petals, '#ffd4ab'); path(group, buds, '#f28b54'); }
@@ -123,12 +129,13 @@
       'M596 565Q660 431 597 316Q667 408 596 565');
     ink(leader, 'M630 382Q574 369 484 340M638 384Q680 345 764 326M601 180l38-60', bark, 6);
     crown(leader, [[445,374,158,109,-.28],[636,351,222,135,-.26],[771,437,132,90,-.24],[572,198,146,93],[698,224,147,89,.04,1],[619,119,108,64,.04],[756,152,75,49]]);
-    path(world, 'M445 990Q536 973 550 918C571 825 560 780 570 705Q579 644 527 565L496 492 561 566 600 612Q642 579 686 499L715 511Q646 627 640 685C619 796 655 830 635 918Q640 961 758 993L646 976 686 1000 566 991 510 1000 533 974Z', bark);
-    path(world, 'M488 984Q569 956 570 867Q574 797 592 757C570 824 613 942 488 984M626 947Q609 856 635 820Q643 891 626 947M631 629Q606 690 610 740Q619 692 631 678Z', wood);
-    path(world, 'M551 986Q602 910 592 832Q617 916 551 986M571 814Q605 715 548 607Q587 653 598 713Z', '#342d29');
-    ink(world, 'M576 805q28-76-3-144M566 944q21-33 21-83M607 952q-6-55 1-81M625 896q-2-29 5-42M611 787q-6-71 2-96M591 738l-4 36', '#b0875d', 2, .8);
-    path(world, 'M602 849q-17-19-3-44 18-23 15-50 11 38-2 55-9 11-10 39', '#352d27');
-    ink(world, 'M616 797c2 13-18 33-17 47M609 773q1 11-6 20', wood, 3);
+    var trunk = el('g', { 'class': 'trunk' }, world);
+    path(trunk, 'M445 990Q536 973 550 918C571 825 560 780 570 705Q579 644 527 565L496 492 561 566 600 612Q642 579 686 499L715 511Q646 627 640 685C619 796 655 830 635 918Q640 961 758 993L646 976 686 1000 566 991 510 1000 533 974Z', bark);
+    path(trunk, 'M488 984Q569 956 570 867Q574 797 592 757C570 824 613 942 488 984M626 947Q609 856 635 820Q643 891 626 947M631 629Q606 690 610 740Q619 692 631 678Z', wood);
+    path(trunk, 'M551 986Q602 910 592 832Q617 916 551 986M571 814Q605 715 548 607Q587 653 598 713Z', '#342d29');
+    ink(trunk, 'M576 805q28-76-3-144M566 944q21-33 21-83M607 952q-6-55 1-81M625 896q-2-29 5-42M611 787q-6-71 2-96M591 738l-4 36', '#b0875d', 2, .8);
+    path(trunk, 'M602 849q-17-19-3-44 18-23 15-50 11 38-2 55-9 11-10 39', '#352d27');
+    ink(trunk, 'M616 797c2 13-18 33-17 47M609 773q1 11-6 20', wood, 3);
 
     var left = limb(588, 637,
       'M596 647Q551 590 504 514Q438 411 317 357L206 333 128 272 219 323 315 341 273 284 260 197 287 279 353 349Q446 386 476 420L429 318 394 281 442 308 493 397 482 267 500 229 492 280Q493 419 543 489L604 588Z',
@@ -174,11 +181,13 @@
     perch(house, 858, 679, 1);
     perches[perches.length - 1].house = true;
 
+    // Falling leaves have a layer of their own: moving one must never repaint the whole crown.
+    var air = svg.parentNode.querySelector('[data-leaves]') || world;
     // A few real canopy positions seed falling leaves. Only transforms/opacity animate;
     // foliage and its fine stems stay in their limb group during gusts and bird landings.
     for (var fi = 0; fi < 5; fi++) {
       var source = leafSources[Math.floor((fi + .5) * leafSources.length / 5)];
-      var anchor = el('g', { transform: 'translate(' + f1(source.x) + ' ' + f1(source.y) + ')' }, world);
+      var anchor = el('g', { transform: 'translate(' + f1(source.x) + ' ' + f1(source.y) + ')' }, air);
       var falling = el('g', { 'class': 'falling-leaf' }, anchor);
       falling.style.setProperty('--drop', f1(990 - source.y) + 'px');
       falling.style.setProperty('--drift', (fi % 2 ? -1 : 1) * (35 + fi * 12) + 'px');
@@ -191,28 +200,30 @@
     function sceneActive(on) {
       active = on;
       svg.classList.toggle('tree-active', on);
-      scene.classList.toggle('scene-active', on);
+      scene.classList.toggle('scene-active', on); scene.classList.toggle('asleep', !on);
     }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) { sceneActive(entries[0].isIntersecting); }).observe(svg);
+      // Off-screen the whole scene sleeps (site.css), so it costs nothing while you read the rest of the page.
+      new IntersectionObserver(function (entries) { sceneActive(entries[0].isIntersecting); }, { rootMargin: '25% 0px' }).observe(scene.parentNode);
     } else sceneActive(true);
     // Reuse idle leaves, growing only when showers overlap. Never interrupt a fall.
     var shower = [], showerSize = 12, maxShowerLeaves = 96;
     function makeShowerLeaf() {
-      var origin = el('g', { 'data-leaf-burst': '' }, world), fall = el('g', { opacity: 0 }, origin);
+      var origin = el('g', { 'data-leaf-burst': '' }, air), fall = el('g', { opacity: 0 }, origin);
       var shape = el('path', { d: 'M0 0C8 -9 24 -10 36 0C24 10 8 9 0 0Z' }, fall);
       var part = { origin: origin, fall: fall, shape: shape, animation: null };
       shower.push(part);
       return part;
     }
     for (var si = 0; si < showerSize; si++) makeShowerLeaf();
-    function shakeLeaves() {
+    // Drop up to n leaves; `from` picks where each one leaves the canopy.
+    function dropLeaves(n, from) {
       if (reduce) return;
-      var available = shower.filter(function (part) { return !part.animation; }).slice(0, showerSize);
-      while (available.length < showerSize && shower.length < maxShowerLeaves) available.push(makeShowerLeaf());
+      var available = shower.filter(function (part) { return !part.animation; }).slice(0, n);
+      while (available.length < n && shower.length < maxShowerLeaves) available.push(makeShowerLeaf());
       // At the cap, let the existing shower finish instead of recycling active leaves.
       available.forEach(function (part, i) {
-        var source = leafSources[Math.floor(rng() * leafSources.length)], drop = 990 - source.y, drift = (rng() - .5) * 180;
+        var source = from(), drop = 990 - source.y, drift = (rng() - .5) * 180;
         part.origin.setAttribute('transform', 'translate(' + f1(source.x) + ' ' + f1(source.y) + ')');
         part.shape.setAttribute('fill', source.color);
         part.shape.setAttribute('transform', 'rotate(' + f1(source.angle) + ') scale(' + f1(source.scale * 1.4) + ')');
@@ -226,24 +237,27 @@
         part.animation.onfinish = function () { part.animation = null; };
       });
     }
+    var anyLeaf = function () { return leafSources[Math.floor(rng() * leafSources.length)]; };
+    function shakeLeaves() { dropLeaves(showerSize, anyLeaf); }
     svg.addEventListener('click', shakeLeaves);
     svg.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); shakeLeaves(); } });
 
     // A narrow strip of short grass along the walking paths. Taller plants
     // frame the animals at the edges, with separate silhouettes for phones.
+    var flowersUp = [];
     function meadow() {
-      var ground = svg.parentNode.querySelector('[data-ground]');
+      var ground = svg.parentNode.querySelector('[data-ground]'), bed = svg.parentNode.querySelector('[data-flowers]') || ground;
       var compact = matchMedia('(max-width: 960px)');
       function paint() {
-        ground.replaceChildren();
+        ground.replaceChildren(); bed.replaceChildren(); flowersUp = [];
         var small = compact.matches, width = small ? 920 : 1600;
-        ground.ownerSVGElement.setAttribute('viewBox', '0 0 ' + width + ' 150');
+        [ground, bed].forEach(function (g) { g.ownerSVGElement.setAttribute('viewBox', '0 0 ' + width + ' 150'); });
         var random = seeded(781), grass = ['', '', '', ''];
         function blade(x, y, dx, h, w) {
           return 'M' + point(x - w, y) + 'q' + point(w + dx * .24, -h * .66) + ' ' + point(w + dx, -h) +
             'Q' + point(x + dx * .4 + w, y - h * .61) + ' ' + point(x + w, y) + 'Z';
         }
-        path(ground, 'M0 136Q280 128 540 137T1100 136T1600 137V150H0Z', '#31523e');
+        path(bed, 'M0 136Q280 128 540 137T1100 136T1600 137V150H0Z', '#31523e');
         for (var x = 0; x <= width; x += 2) {
           var accent = Math.max(0, 1 - Math.min(x, width - x) / (width * .11));
           var wave = 5 + Math.sin(x * .03) * 3 + Math.sin(x * .12) * 2;
@@ -254,9 +268,8 @@
         }
         var flowers = small ? [12, 63, 364, 514, 853, 901] : [14, 84, 158, 345, 694, 807, 1025, 1192, 1490, 1568];
         flowers.forEach(function (x, idx) {
-          var g = el('g', { 'class': 'wildflowers' }, ground);
-          g.style.transformOrigin = x + 'px 144px';
-          g.style.animationDelay = (-idx * .41) + 's';
+          var g = el('g', { 'class': 'wildflowers' }, bed);
+          g.style.transformOrigin = x + 'px 144px'; flowersUp.push({ g: g, at: x / width });
           var tall = x < 170 || x > width - 130;
           var y = tall ? 35 : 76;
           var stems = '', leaves = '', cream = '', gold = '', red = '';
@@ -302,8 +315,42 @@
       moving.set(g, motion);
       motion.onfinish = function () { if (moving.get(g) === motion) moving.delete(g); };
     }
+    /* The tree grows as the page opens: trunk, limbs from their forks, foliage from dark to light, blossom,
+       and the birdhouse unrolls on its rope. Transforms only, about two seconds, nothing waits for it. */
+    function grow() {
+      if (reduce || !trunk.animate) return;
+      var OUT = 'cubic-bezier(.16,1,.3,1)', SOFT = 'cubic-bezier(.22,.8,.3,1)';
+      function from(node, start, end, origin, delay, ms, ease) {
+        node.style.transformOrigin = origin;
+        node.animate([{ transform: start }, { transform: end || 'none' }], { duration: ms, delay: delay, easing: ease || OUT, fill: 'backwards' });
+      }
+      from(sun, 'translateY(640px)', '', '914px 248px', 100, 1900, SOFT);
+      from(trunk, 'scale(.35,0)', '', '600px 995px', 0, 950);
+      [leader, left, right, lowLeft, lowRight].forEach(function (g, i) {
+        var at = 180 + i * 55, side = i === 1 || i === 3 ? 1 : -1;
+        from(g, 'translateY(' + (300 - i * 20) + 'px) rotate(' + side * 26 + 'deg) scale(.04)', '', g.style.transformOrigin, at, 1150);
+        var leaves = g.querySelector('[data-foliage]');
+        Array.prototype.forEach.call(leaves.children, function (p, c) {
+          from(p, 'rotate(' + side * -14 + 'deg) scale(0)', '', f1(leaves.bud[0]) + 'px ' + f1(leaves.bud[1]) + 'px', at + 230 + c * 55, 1050);
+        });
+      });
+      from(house, 'translateY(-60px) rotate(16deg) scale(0)', '', house.style.transformOrigin, 950, 950);
+    }
+    // A cursor sweeping through the leaves pushes the limb it brushes and shakes a leaf or two loose.
+    function rustle(cx, cy, vx) {
+      if (reduce || !active) return;
+      var m = world.getScreenCTM(); if (!m) return;
+      var x = (cx - m.e) / m.a, y = (cy - m.f) / m.d, near = null, best = 1;
+      sprays.forEach(function (s) { var d = Math.hypot(x - s.x, y - s.y) / (s.w * .95); if (d < best) { best = d; near = s; } });
+      if (!near) return;
+      swing(near.limb, clamp(vx * 1.1, -1.7, 1.7), 1500);
+      if (Math.abs(vx) > .5) {
+        var close = leafSources.filter(function (l) { return Math.hypot(l.x - x, l.y - y) < 70; });
+        if (close.length) dropLeaves(Math.abs(vx) > 1.3 ? 2 : 1, function () { return close[Math.floor(rng() * close.length)]; });
+      }
+    }
     return {
-      count: perches.length,
+      count: perches.length, awake: function () { return active; }, grow: grow, rustle: rustle,
       moving: function (i) {
         var p = perches[i];
         return moving.has(p.layer) || (p.house && moving.has(lowRight));
@@ -323,6 +370,10 @@
           setTimeout(function () { if (active) swing(g, -.85 + .08 * i, 2800); }, i * 160);
         });
         swing(house, -4, 2900);
+        // The same wind crosses the meadow from left to right.
+        flowersUp.forEach(function (f) {
+          f.g.animate([0, 7, -3, 4, -1.5, 0].map(function (d) { return { transform: 'rotate(' + d + 'deg)', easing: 'ease-in-out' }; }), { duration: 3400, delay: f.at * 1500 });
+        });
       }
     };
   }
@@ -416,7 +467,7 @@
 
   /* ------------------------------------------------------------------ the flock */
   function flock(opts) {
-    var sky = opts.sky, tr = opts.tree || null, MAX = 10, W = window.innerWidth <= 960 ? 38 : 56;
+    var sky = opts.sky, tr = opts.tree || null, MAX = 10, W = window.innerWidth <= 960 ? 32 : 43;
     var birds = [], view = { left: 0, top: 0, right: 0, bottom: 0 }, off = { x: 0, y: 0 };
     var T = 0, last = 0, pointer = { x: -1e4, y: -1e4, t: -1 }, scrollDir = 0, lastScroll = 0, talkT = 4, songs = 0, gustT = 8;
     var measure = document.createElement('canvas').getContext('2d'), textCache = new Map();
@@ -425,14 +476,15 @@
       return owner(a) - owner(b);
     }), homes = [], layout = 0, viewDirty = true;
     var nextExit = 0;
-    var introEnd = performance.now() + (reduce ? 0 : 1900);
+    var introEnd = performance.now() + (reduce ? 0 : 3000);
     // Roost letters take the bird's dark colour; two pale birds carry a deeper one so every letter clears 3:1.
     nests.forEach(function (nest, i) { nest.parentNode.style.setProperty('--bird-color', STYLES[i].letter || STYLES[i].dark); });
     function occupancy(b, on) {
       var nest = nests[birds.indexOf(b)];
       if (nest) nest.parentNode.classList.toggle('occupied', on);
-      var status = document.querySelector('[data-roost-status]');
-      if (status) status.textContent = nests.filter(function (n) { return n.parentNode.classList.contains('occupied'); }).length + ' of 10 birds at home';
+      var status = document.querySelector('[data-roost-status]'), n = nests.filter(function (n) { return n.parentNode.classList.contains('occupied'); }).length;
+      if (status) status.textContent = n + ' of 10 birds at home';
+      document.dispatchEvent(new CustomEvent('flock:home', { detail: n }));
     }
     var nestSpots = nests.map(function (nest) { return { kind: 'nest', el: nest }; });
     function measureHomes() {
@@ -451,7 +503,7 @@
     function sizeSky() {
       viewDirty = true; layout++;
       textCache.clear();
-      W = window.innerWidth <= 960 ? 38 : 56;
+      W = window.innerWidth <= 960 ? 32 : 43;
       birds.forEach(function (b) {
         b.w = Math.round(W * b.style.size);
         b.node.style.width = b.node.style.height = b.w + 'px';
@@ -460,22 +512,33 @@
     var toSky = function (x, y) { return { x: x - off.x, y: y - off.y }; };
     var visible = function (p, pad) { pad = pad || 0; return p.y > view.top + 90 - pad && p.y < view.bottom - 50 + pad && p.x > view.left + 20 - pad && p.x < view.right - 20 + pad; };
 
+    // Reading a position forces a layout. A perch that has not moved is read less and less often (every .3s
+    // at most); scrolling, a hop or any movement puts it back to every frame.
+    function steady(sp, read, key) {
+      if (sp.seen && sp.layout === layout && sp.scroll === off.y && sp.key === key && T < sp.next) return sp.seen;
+      var p = read(), was = sp.seen, still = p && was && sp.scroll === off.y && sp.key === key && Math.abs(p.x - was.x) + Math.abs(p.y - was.y) < .3;
+      sp.gap = still ? Math.min(.3, (sp.gap || .02) * 1.7) : 0;
+      sp.seen = p; sp.layout = layout; sp.scroll = off.y; sp.key = key; sp.next = T + sp.gap;
+      return p;
+    }
     function resolve(sp) {
-      if (!sp) return null;
+      if (!sp || (sp.el && sp.el.closest('[data-off], .asleep')) || (sp.kind === 'tree' && tr && !tr.awake())) return null; // a page that is turned over holds no perches
       switch (sp.kind) {
         case 'nest': {
           if (sp.layout !== layout) {
             var nr = sp.el.getBoundingClientRect();
-            sp.at = nr.width ? toSky(nr.left + nr.width / 2, nr.top + nr.height * .27) : null;
+            sp.at = nr.width ? toSky(nr.left + nr.width / 2, nr.top + nr.height * .36) : null;
             sp.layout = layout;
           }
           return sp.at;
         }
-        case 'edge': { var r = sp.el.getBoundingClientRect(); return r.width ? toSky(r.left + sp.frac * r.width, r.top) : null; }
+        case 'edge': return steady(sp, function () { var r = sp.el.getBoundingClientRect(); return r.width ? toSky(r.left + sp.frac * r.width, r.top) : null; }, sp.frac);
         case 'text': {
           if (!sp.node.isConnected || sp.i >= sp.node.data.length) return null;
-          var rg = document.createRange(); rg.setStart(sp.node, sp.i); rg.setEnd(sp.node, sp.i + 1);
-          var q = rg.getBoundingClientRect(); return q.width ? toSky(q.left + q.width / 2, q.top + sp.lift) : null;
+          return steady(sp, function () {
+            var rg = document.createRange(); rg.setStart(sp.node, sp.i); rg.setEnd(sp.node, sp.i + 1);
+            var q = rg.getBoundingClientRect(); return q.width ? toSky(q.left + q.width / 2, q.top + sp.lift) : null;
+          }, 0);
         }
         case 'tree': {
           if (!tr) return null;
@@ -506,6 +569,8 @@
       }
       textCache.set(node, out); return out;
     }
+    // Film props come and go: a bird only trusts an edge it can see.
+    var solid = function (e) { return !e.checkVisibility || e.checkVisibility({ opacityProperty: true, checkOpacity: true }); };
     var keyOf = function (sp) { return sp.kind === 'tree' ? 'tree' + sp.i : sp.el; };
     function taken(p, self) {
       for (var i = 0; i < birds.length; i++) {
@@ -533,12 +598,13 @@
       }
       var els = document.querySelectorAll('[data-perch]');
       for (var i = 0; i < els.length; i++) {
-        var e = els[i], r = e.getBoundingClientRect();
-        if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
+        var e = els[i]; if (e.closest('[data-off], .asleep')) continue;
+        var r = e.getBoundingClientRect();
+        if (!r.width || r.bottom < 0 || r.top > innerHeight || !solid(e)) continue;
         if (e.dataset.perch === 'text') { var ts = textSpots(e); for (var k = 0; k < 3 && ts.length; k++) add(pick(ts), 1.4 / 3); }
         else { var m = Math.min(.4, 28 / r.width); add({ kind: 'edge', el: e, frac: rand(m, 1 - m) }, 1); }
       }
-      if (tr) for (var j = 0; j < tr.count; j++) add({ kind: 'tree', i: j }, 1.8);
+      if (tr && tr.awake()) for (var j = 0; j < tr.count; j++) add({ kind: 'tree', i: j }, 1.8);
       var sum = cands.reduce(function (a, c) { return a + c.w; }, 0), x = Math.random() * sum;
       for (var n = 0; n < cands.length; n++) if ((x -= cands[n].w) <= 0) return cands[n].sp;
       return null;
@@ -653,8 +719,8 @@
       songs++; b.bow = .48; sing(b);
       var p = beakAt(b), left = b.faceS < 0, box = document.createElement('div'); box.className = 'bubble' + (left ? ' left' : '');
       var s = el('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); (SYM[sym] || SYM.note)(s, b.style.accent); box.appendChild(s); sky.appendChild(box);
-      var x = p.x + (left ? -46 : 2), y = p.y - 52;
-      x = clamp(x, view.left + 6, view.right - 52);
+      var x = p.x + (left ? -38 : 2), y = p.y - 44;
+      x = clamp(x, view.left + 6, view.right - 44);
       box.animate([{ transform: 'translate(' + x + 'px,' + (y + 10) + 'px) scale(.2)', opacity: 0 }, { transform: 'translate(' + x + 'px,' + y + 'px) scale(1)', opacity: 1, offset: .14 }, { transform: 'translate(' + x + 'px,' + (y - 6) + 'px) scale(1)', opacity: 1, offset: .82 }, { transform: 'translate(' + x + 'px,' + (y - 18) + 'px) scale(.9)', opacity: 0 }],
         { duration: 2100, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }).onfinish = function () { box.remove(); };
       chirp(b.style.pitch);
@@ -700,6 +766,7 @@
       if ((b.flee >= 0 && (b.flee -= dt) < 0) || (b.stay -= dt) < 0) { crouch(b); return; }
       var head = { x: b.pos.x, y: b.pos.y - b.w * .45 }, d = Math.hypot(pointer.x - head.x, pointer.y - head.y);
       if (b.spot.kind !== 'nest' && T - pointer.t < .25 && d < 70) { crouch(b, { x: (head.x - pointer.x) / (d || 1), y: (head.y - pointer.y) / (d || 1) }); return; }
+      if (b.spot.kind === 'edge' && (b.look = (b.look || 0) - dt) < 0) { b.look = .15; if (!solid(b.spot.el)) { crouch(b); return; } }
       if (b.singT > 0 && (b.singT -= dt) <= 0) notes(b);
       if ((b.fidget -= dt) < 0 && !b.hop) {
         b.fidget = rand(.6, 2.2);
@@ -762,8 +829,10 @@
       pose(b.p.legs, 'rotate(' + b.legsR.toFixed(1) + ' 32 53) translate(0 53) scale(1 ' + b.legsS.toFixed(3) + ') translate(0 -53)');
       var bl = b.blink > 0; if (bl !== b._bl) { b._bl = bl; pose(b.p.eye, bl ? 'translate(0 19.5) scale(1 .15) translate(0 -19.5)' : ''); }
     }
+    var skip = false;
     function frame(now) {
       if (document.hidden) { running = false; last = 0; return; }
+      if (window.__lite && (skip = !skip)) { requestAnimationFrame(frame); return; }
       var dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60; last = now; T += dt;
       if (viewDirty) { measureView(); measureHomes(); }
       var y = -off.y; scrollDir = Math.abs(y - lastScroll) > .5 ? Math.sign(y - lastScroll) : damp(scrollDir, 0, .8, dt); lastScroll = y;
@@ -791,7 +860,7 @@
         b.squash = damp(b.squash, b.mode === 'perched' ? 1 + .013 * Math.sin(T * 3 + i) : 1, 9, dt);
         if (b.mode !== 'pop') b.scale = damp(b.scale, b.mode === 'flying' ? 1.1 : 1, 4, dt);
         b.tailV += (((b.mode === 'flying' ? (b.flying ? -40 : -33) : 0) - b.tailR) * 160 - b.tailV * 14) * dt; b.tailR += b.tailV * dt;
-        if (b.mode !== 'flying') { b.legsS = damp(b.legsS, 1, 14, dt); b.legsR = damp(b.legsR, 0, 12, dt); b.flying = 0; }
+        if (b.mode !== 'flying') { b.legsS = damp(b.legsS, b.spot && b.spot.kind === 'nest' ? 0 : 1, 14, dt); b.legsR = damp(b.legsR, 0, 12, dt); b.flying = 0; }
         if ((b.blinkT -= dt) < 0) { b.blink = .09; b.blinkT = rand(1.8, 5); }
         b.blink -= dt;
       }
@@ -846,6 +915,17 @@
       var h = tr.hole(); if (!h) return false;
       tr.houseSwing();
       return spawnAt(h.x, h.y + 10, true);
+    }
+    // The first wren arrives with the morning: in from the left, over the headline, to its limb.
+    function flyIn(i) {
+      if (!tr) return;
+      if (reduce) { spawnOnTree(i); return; }
+      measureView();
+      var b = make(STYLES[birds.length], view.left - 70, view.top + (view.bottom - view.top) * .34);
+      b.scale = b.squash = 1; b.face = b.faceS = 1; b.vel = { x: 340, y: -90 };
+      flyTo(b, { kind: 'tree', i: i }, true);
+      if (opts.onChange) opts.onChange(birds.length, MAX);
+      draw(b); start();
     }
     function spawnOnTree(i) {
       if (!tr) return;
@@ -902,7 +982,7 @@
     }
 
     return {
-      spawnAt: spawnAt, spawnFromHouse: spawnFromHouse, spawnOnTree: spawnOnTree,
+      spawnAt: spawnAt, spawnFromHouse: spawnFromHouse, spawnOnTree: spawnOnTree, flyIn: flyIn,
       count: function () { return birds.length; }, max: MAX,
       setSound: function (on) { soundOn = !!on; if (on) ensureAudio(); }, soundOn: function () { return soundOn; },
       scatter: function () { birds.forEach(function (b) { if (b.mode === 'perched') crouch(b, { x: rand(-.6, .6), y: -1 }); }); }

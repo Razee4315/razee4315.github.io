@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 260" preserveAspectRatio="none">
+  <defs><linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#b0bfaa" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#fff3cf" stop-opacity=".3"/>
+    </linearGradient></defs>
+  <path fill="url(#haze)" d="M0 44Q66 66 121 59T276 90Q335 106 382 90Q464 61 500 68T588 60Q711 7 763 49Q817 72 868 58Q924 38 992 60L1160 111Q1256 114 1372 61Q1454 28 1505 48L1600 4V260H0Z"/>
+  <path fill="#c6ccb6" opacity=".55" d="M0 99Q99 53 168 93T358 129Q480 121 600 74Q680 43 793 93T1051 124L1240 92Q1322 68 1444 83T1600 56V260H0Z"/>
+  <path fill="#b2bea4" d="M0 95Q110 89 261 129T557 153Q718 135 811 97Q902 67 1051 120T1320 145L1550 93L1600 85V260H0Z"/>
+</svg>

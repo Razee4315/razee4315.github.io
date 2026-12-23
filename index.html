@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=45">
+<link rel="stylesheet" href="assets/site.css?v=47">
 <script>
   (function () {
     var r = document.documentElement;
@@ -83,11 +83,13 @@
 
     <figure class="scene" data-scene>
       <div class="scene-art">
-        <div class="valley" aria-hidden="true"></div>
-        <svg class="scene-svg" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMax meet" role="button" tabindex="0" aria-label="Invite a bird and shake leaves from the tree" data-no-bird>
+        <svg class="scene-svg scene-back" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g data-back></g></svg>
+        <div class="valley" aria-hidden="true"><i class="hills far"></i><i class="hills mid"></i><i class="hills near"></i></div>
+        <svg class="scene-svg" data-tree viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMax meet" role="button" tabindex="0" aria-label="Invite a bird and shake leaves from the tree" data-no-bird>
           <title id="scene-title">A small tree with a hanging birdhouse. Birds you invite fly around the page.</title>
           <g data-world></g>
         </svg>
+        <svg class="scene-svg scene-back" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g data-leaves></g></svg>
         <button class="critter rabbit" type="button" data-rabbit data-no-bird aria-label="A rabbit in the grass. Click to startle it into a hop">
           <svg viewBox="0 0 200 140" aria-hidden="true">
             <ellipse class="r-shadow" cx="95" cy="132" rx="55" ry="4" fill="#36432A" opacity=".26"/>
@@ -188,7 +190,8 @@
             </svg>
           </button>
         </div>
-        <svg class="meadow" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"><g data-ground></g></svg>
+        <svg class="meadow" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"><g data-flowers></g></svg>
+        <svg class="meadow grass" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"><g data-ground></g></svg>
       </div>
       <p class="sr-only" aria-live="polite" data-live></p>
     </figure>
@@ -199,7 +202,7 @@
     <h2 id="cat-title" class="sr-only">Open-source projects</h2>
     <ol class="bands">
       <li class="band" id="snipflag" style="--bg:#0C1F1B;--fg:#EEF2EE;--hi:#FFB25B">
-        <div class="band-inner">
+        <div class="band-page"><div class="band-inner">
           <p class="band-meta mono" data-reveal><span class="code">SF—01</span><span class="kind">Linear bug reports</span><span class="n">01/05</span></p>
           <div class="band-copy">
             <div class="band-title" data-reveal><span class="logo" aria-hidden="true"><svg viewBox="108 108 296 296"><g fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M204 135h-69v69"/><path d="M308 377h69v-69"/><path d="M135 308v69h69"/><path d="M235 277l139-139m-89 0h89v89"/></g></svg></span><h3 class="name" data-perch="text"><a href="https://razee4315.github.io/snipflag/">Snipflag</a></h3></div>
@@ -213,10 +216,10 @@
             </a>
           </figure>
           <p class="band-foot mono" data-reveal><span class="spec">Windows · macOS · Linux · MIT</span><a class="next" href="#paperling">Next <span aria-hidden="true">·</span> Paperling <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg></a></p>
-        </div>
+        </div></div>
       </li>
       <li class="band" id="paperling" style="--bg:#FF8C00;--fg:#1C1206;--hi:#FFF1D6">
-        <div class="band-inner">
+        <div class="band-page"><div class="band-inner">
           <p class="band-meta mono" data-reveal><span class="code">PL—02</span><span class="kind">Markdown editor</span><span class="n">02/05</span></p>
           <div class="band-copy">
             <div class="band-title" data-reveal><span class="logo" aria-hidden="true"><svg viewBox="8 8 112 112" fill="none"><g stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M44 24 16 64l28 40"/><g stroke="currentColor"><path d="M48 54h32"/><path d="M48 74h32"/><path d="M58 44v40"/><path d="M70 44v40"/></g><path stroke="currentColor" d="m84 24 28 40-28 40"/></g></svg></span><h3 class="name" data-perch="text"><a href="https://razee4315.github.io/Paperling/">Paperling</a></h3></div>
@@ -230,10 +233,10 @@
             </a>
           </figure>
           <p class="band-foot mono" data-reveal><span class="spec">Desktop · Android · Apache-2.0</span><a class="next" href="#paperwren">Next <span aria-hidden="true">·</span> Paperwren <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg></a></p>
-        </div>
+        </div></div>
       </li>
       <li class="band" id="paperwren" style="--bg:#2B6E66;--fg:#F6EFE4;--hi:#EC8A5A">
-        <div class="band-inner">
+        <div class="band-page"><div class="band-inner">
           <p class="band-meta mono" data-reveal><span class="code">PW—03</span><span class="kind">Document viewer</span><span class="n">03/05</span></p>
           <div class="band-copy">
             <div class="band-title" data-reveal><span class="logo" aria-hidden="true"><svg viewBox="102 110 312 312"><path d="M229 226.3 151.2 129.6Q141.5 117.8 129.6 125.3L118.8 134Q108 142.6 115.6 154.5L188.5 258.7Z" fill="currentColor"/><path d="M239.8 364 231.7 396.4M272.2 364l5.4 32.4" stroke="currentColor" stroke-width="11.9" stroke-linecap="round" fill="none"/><path d="M355.9 180.4C342.4 145.3 293.8 137.2 272.2 169.6 258.7 191.2 239.8 210.1 212.8 220.9 166.9 239.8 153.4 283 166.9 318.1 183.1 355.9 220.9 374.8 261.4 372.1 320.8 369.4 361.3 323.5 361.3 261.4 361.3 237.1 366.7 218.2 372.1 207.4Z" fill="currentColor"/><path d="M367.2 212.8C361.8 229 361.3 245.2 361.3 261.4 361.3 323.5 320.8 366.7 261.4 372.1 296.5 350.5 318.1 318.1 325.1 280.3 331.6 247.9 345.1 223.6 367.2 212.8Z" fill="#8FBCB3"/><path d="M326.2 261.4C304.6 226.3 239.8 223.6 196.6 258.7L161.5 283C207.4 323.5 288.4 323.5 326.2 261.4Z" fill="#174A44"/><path d="M360.8 180.4Q385.6 186.9 404.5 199.8 382.9 205.2 366.2 209.6Z" fill="#EC8A5A"/><circle cx="326.2" cy="183.1" r="11.3" fill="#0E2B27"/></svg></span><h3 class="name" data-perch="text"><a href="https://razee4315.github.io/Paperwren/">Paperwren</a></h3></div>
@@ -247,10 +250,10 @@
             </a>
           </figure>
           <p class="band-foot mono" data-reveal><span class="spec">Android · Windows · MIT</span><a class="next" href="#vuoom">Next <span aria-hidden="true">·</span> Vuoom <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg></a></p>
-        </div>
+        </div></div>
       </li>
       <li class="band" id="vuoom" style="--bg:#0E0E0E;--fg:#F2F0EB;--hi:#E5484D">
-        <div class="band-inner">
+        <div class="band-page"><div class="band-inner">
           <p class="band-meta mono" data-reveal><span class="code">VM—04</span><span class="kind">Screen recorder</span><span class="n">04/05</span></p>
           <div class="band-copy">
             <div class="band-title" data-reveal><span class="logo" aria-hidden="true"><svg viewBox="236 214 600 600"><path d="M305 338 512 722 700 373" fill="none" stroke="currentColor" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/><circle cx="719" cy="338" r="100" fill="#E5484D"/></svg></span><h3 class="name" data-perch="text"><a href="https://razee4315.github.io/Vuoom/">Vuoom</a></h3></div>
@@ -264,10 +267,10 @@
             </a>
           </figure>
           <p class="band-foot mono" data-reveal><span class="spec">Windows · Apache-2.0</span><a class="next" href="#coldframe">Next <span aria-hidden="true">·</span> coldframe <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg></a></p>
-        </div>
+        </div></div>
       </li>
       <li class="band" id="coldframe" style="--bg:#1F4FD6;--fg:#FFFFFF;--hi:#7FD6EE">
-        <div class="band-inner">
+        <div class="band-page"><div class="band-inner">
           <p class="band-meta mono" data-reveal><span class="code">CF—05</span><span class="kind">Cloud video renders</span><span class="n">05/05</span></p>
           <div class="band-copy">
             <div class="band-title" data-reveal><span class="logo" aria-hidden="true"><svg viewBox="6 4 56 56"><polygon points="11,7 23.8,13.4 23.8,50.6 11,57" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><polygon points="28,15.5 40.8,21.9 40.8,42.1 28,48.5" fill="#B8E9F6" stroke="#B8E9F6" stroke-width="2.2" stroke-linejoin="round"/><polygon points="45,24 57,32 45,40" fill="#7FD6EE" stroke="#7FD6EE" stroke-width="2.2" stroke-linejoin="round"/></svg></span><h3 class="name" data-perch="text"><a href="https://razee4315.github.io/coldframe/">coldframe</a></h3></div>
@@ -281,7 +284,7 @@
             </a>
           </figure>
           <p class="band-foot mono" data-reveal><span class="spec">GitHub Actions · MIT</span><a class="next" href="#all">Next <span aria-hidden="true">·</span> Everything else <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg></a></p>
-        </div>
+        </div></div>
       </li>
     </ol>
   </section>
@@ -295,8 +298,8 @@
         <p class="shelf-lede" data-reveal>The best and newest of what I make, sorted by kind. The rest live on <a href="https://github.com/Razee4315?tab=repositories">GitHub</a>.</p>
       </div>
       <div class="shelf-group shelf-block">
-        <h3 class="mono" data-reveal data-perch="edge">Desktop apps <span>07</span></h3>
-        <ul class="shelf-list" data-reveal>
+        <div class="shelf-label" data-reveal><h3 class="mono" data-perch="edge">Desktop apps <span>07</span></h3><svg class="emblem em-desk" viewBox="0 0 160 120" aria-hidden="true"><path class="k" d="M8 22h104v74H8z"/><path class="k" d="M8 38h104"/><path class="f win2" d="M52 52h92v60H52z"/><path class="k win2" d="M52 52h92v60H52zM52 66h92"/><g class="pin"><path class="a" d="M124 20h18v14l7 9h-32l7-9z"/><path class="k" d="M133 43v16"/></g></svg></div>
+        <ul class="shelf-list" data-rows>
           <li><a href="https://razee4315.github.io/Paperling/"><span class="s-name" data-perch="text">Paperling</span><span class="s-what">A calm Markdown editor with live preview</span><span class="s-spec mono">Desktop · Android</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
           <li><a href="https://razee4315.github.io/Pin-It/"><span class="s-name" data-perch="text">Pin-It</span><span class="s-what">Keep any window always on top</span><span class="s-spec mono">Windows</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
           <li><a href="https://razee4315.github.io/Vuoom/"><span class="s-name" data-perch="text">Vuoom</span><span class="s-what">Screen recorder with automatic zoom</span><span class="s-spec mono">Windows</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
@@ -307,22 +310,22 @@
         </ul>
       </div>
       <div class="shelf-group shelf-block">
-        <h3 class="mono" data-reveal data-perch="edge">Android apps <span>02</span></h3>
-        <ul class="shelf-list" data-reveal>
+        <div class="shelf-label" data-reveal><h3 class="mono" data-perch="edge">Android apps <span>02</span></h3><svg class="emblem em-phone" viewBox="0 0 160 120" aria-hidden="true"><rect class="k" x="42" y="6" width="60" height="108" rx="10"/><path class="k" d="M64 16h16"/><path class="a app a1" d="M52 30h16v16H52z"/><path class="a app a2" d="M76 30h16v16H76z"/><path class="a app a3" d="M52 54h16v16H52z"/><path class="a app a4" d="M76 54h16v16H76z"/><circle class="k tap" cx="84" cy="62" r="13"/><path class="k" d="M62 104h20"/></svg></div>
+        <ul class="shelf-list" data-rows>
           <li><a href="https://razee4315.github.io/neurix/"><span class="s-name" data-perch="text">Neurix</span><span class="s-what">Run language models on your phone, offline</span><span class="s-spec mono">Android</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
           <li><a href="https://razee4315.github.io/Paperwren/"><span class="s-name" data-perch="text">Paperwren</span><span class="s-what">Open PDF, Word, Excel and PowerPoint instantly</span><span class="s-spec mono">Android · Windows</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
         </ul>
       </div>
       <div class="shelf-group shelf-block">
-        <h3 class="mono" data-reveal data-perch="edge">Developer tools <span>02</span></h3>
-        <ul class="shelf-list" data-reveal>
+        <div class="shelf-label" data-reveal><h3 class="mono" data-perch="edge">Developer tools <span>02</span></h3><svg class="emblem em-term" viewBox="0 0 160 120" aria-hidden="true"><path class="i" d="M8 14h136v92H8z"/><path class="p" d="M24 36l12 10-12 10"/><path class="p t1" d="M46 56h42"/><path class="p t2" d="M24 74h78"/><path class="p t3" d="M24 90h52"/><path class="a caret" d="M96 44h9v16h-9z"/></svg></div>
+        <ul class="shelf-list" data-rows>
           <li><a href="https://razee4315.github.io/NetLogo-MCP/"><span class="s-name" data-perch="text">NetLogo MCP</span><span class="s-what">Let AI assistants build and run NetLogo models</span><span class="s-spec mono">MCP server</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
           <li><a href="https://razee4315.github.io/coldframe/"><span class="s-name" data-perch="text">coldframe</span><span class="s-what">Render Remotion videos on free cloud machines</span><span class="s-spec mono">GitHub Actions</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
         </ul>
       </div>
       <div class="shelf-group shelf-block">
-        <h3 class="mono" data-reveal data-perch="edge">On the web <span>03</span></h3>
-        <ul class="shelf-list" data-reveal>
+        <div class="shelf-label" data-reveal><h3 class="mono" data-perch="edge">On the web <span>03</span></h3><svg class="emblem em-web" viewBox="0 0 160 120" aria-hidden="true"><circle class="f" cx="70" cy="62" r="46"/><circle class="k" cx="70" cy="62" r="46"/><path class="k" d="M24 62h92M32 38h76M32 86h76"/><ellipse class="k m1" cx="70" cy="62" rx="22" ry="46"/><path class="k" d="M70 16v92"/><g class="orbit"><path class="a" d="M132 22l-9 14 9-3 9 3z"/></g></svg></div>
+        <ul class="shelf-list" data-rows>
           <li><a href="https://razee4315.github.io/mavic3-flight-trainer/"><span class="s-name" data-perch="text">Mavic 3 Flight Trainer</span><span class="s-what">Learn to fly a DJI Mavic 3 in 3D, in the browser</span><span class="s-spec mono">Browser</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
           <li><a href="https://razee4315.github.io/welcome-to-pakistan/"><span class="s-name" data-perch="text">Welcome to Pakistan</span><span class="s-what">A hand-drawn journey from the Karakoram to the sea</span><span class="s-spec mono">Website</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
           <li><a href="https://razee4315.github.io/mossys-climb/"><span class="s-name" data-perch="text">Mossy&#39;s Climb</span><span class="s-what">A pixel-art platformer up a very tall mountain</span><span class="s-spec mono">Web · Android</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a></li>
@@ -332,36 +335,49 @@
   </section>
 
 </main>
-<footer class="foot" id="roost" data-foot>
-  <div class="foot-inner">
+<footer class="foot" data-foot>
+  <div class="dusk" aria-hidden="true">
+    <div class="dusk-haze"><div class="dusk-sun" data-dusk-sun></div></div>
+    <canvas data-night></canvas>
+    <svg class="moon" viewBox="0 0 100 100"><path d="M64 8A44 44 0 1 0 92 66 38 38 0 0 1 64 8Z" fill="#FFF3D5"/></svg>
+    <i class="hills night"></i>
+  </div>
+  <div class="foot-inner" id="roost">
+    <div class="constellation" data-constellation aria-hidden="true"></div>
     <div class="roost-intro"><p class="mono label">The evening roost</p><h2>A place to land.</h2><p>Ten little nests. A little hello for you.</p></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
         <g id="woven-nest">
-          <path d="M7 10Q61 2 113 10Q104 39 62 42Q19 40 7 10" fill="#94613D"/>
-          <ellipse cx="60" cy="12" rx="49" ry="9" fill="#493B2C"/>
-          <path d="M8 11Q47 34 112 11Q100 31 83 34Q34 44 8 11" fill="#BD8E58"/>
-          <g fill="none" stroke-linecap="round">
-            <path d="M10 13Q47 31 109 11M18 23Q64 46 109 13M22 29Q61 42 100 26M24 13Q30 25 59 39M53 24L83 39M87 20L67 36" stroke="#73482E" stroke-width="2.5"/>
-            <path d="M4 10Q68 38 115 6M15 24Q43 38 100 23M39 38L74 19M77 36L105 15M14 14L39 31M43 21L67 39M11 22L40 26M92 28L109 20" stroke="#E7BC80" stroke-width="2"/>
-            <path d="M21 15Q10 13 7 6M82 19L107 23M19 29L37 35M64 35L91 13M42 16L65 27" stroke="#90603D" stroke-width="2"/>
+          <path d="M16 15L3 8M104 15L117 8.5M23 11L15 4M98 11L106 4.5" stroke="#7D5B40" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="60" cy="14.5" rx="50" ry="9" fill="#9A7350"/>
+          <ellipse cx="60" cy="15.5" rx="44.5" ry="6.8" fill="#33261D"/>
+          <path d="M19 17Q60 25.5 101 17 97 21.5 60 22.5 23 21.5 19 17Z" fill="#CFAE80"/>
+          <path d="M10 15.5Q60 31 110 15.5C108 35 89 48 60 48S12 35 10 15.5Z" fill="#94694A"/>
+          <path d="M14 27C21 41 38 48 60 48S99 41 106 27C96 38.5 79 42.5 60 42.5S24 38.5 14 27Z" fill="#74503A"/>
+          <g fill="none" stroke-linecap="round" stroke-width="1.5">
+            <path d="M12.5 21Q60 36 107.5 21M17.5 29.5Q60 42 102.5 29.5M27 37.5Q60 46 93 37.5" stroke="#BF9366"/>
+            <path d="M14.5 25.200Q60 39 105.5 25.200M22 33.700Q60 44 98 33.7" stroke="#5F412E"/>
+            <path d="M31 24.5L41 31.5M52 28L60 35.5M80 27L72 34.5M95 23L87 30.5" stroke="#DDBB8A"/>
           </g>
-          <path d="M83 29Q88 16 104 17Q100 28 83 29" fill="#58784D"/>
-          <path d="M86 27L99 20" stroke="#AFC080" stroke-width="1.5"/>
+          <path d="M10 15.5Q60 31 110 15.5" fill="none" stroke="#D9B584" stroke-width="2.2" stroke-linecap="round"/>
         </g>
       </defs>
     </svg>
     <div class="roost" aria-label="Bird nests spell HELLO THERE as birds land">
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">H</span><div class="nest" data-nest="0"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">E</span><div class="nest" data-nest="1"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">L</span><div class="nest" data-nest="2"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">L</span><div class="nest" data-nest="3"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">O</span><div class="nest" data-nest="4"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">T</span><div class="nest" data-nest="5"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">H</span><div class="nest" data-nest="6"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">E</span><div class="nest" data-nest="7"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">R</span><div class="nest" data-nest="8"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
-      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">E</span><div class="nest" data-nest="9"><svg viewBox="0 0 120 44" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-row"><svg class="bough" viewBox="0 0 1200 120" aria-hidden="true"><path d="M0 42Q210 64 420 55T820 54Q1010 48 1172 54.5 1010 58 830 63.5T430 69Q200 82 0 72Z" fill="#4A382C"/><path d="M0 46Q210 67 420 58.5T820 56.5Q1000 52 1150 54.800 1000 55.5 820 59T420 62.5Q210 73 0 57Z" fill="#735641"/><path d="M330 63Q352 82 384 88M716 58Q742 40 774 34" fill="none" stroke="#4A382C" stroke-width="4.5" stroke-linecap="round"/><g transform="translate(383 88) rotate(8) scale(0.85)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(372 85) rotate(58) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#2C5D4C"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(773 34) rotate(-16) scale(0.85)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(764 36) rotate(-66) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#3A7159"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(96 52) rotate(-34) scale(0.8)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#3A7159"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(118 62) rotate(26) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#2C5D4C"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(318 58) rotate(-30) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(505 57) rotate(-36) scale(0.65)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#3A7159"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(700 58) rotate(-28) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#2C5D4C"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(892 57) rotate(-34) scale(0.75)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(1066 55) rotate(-30) scale(0.8)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#3A7159"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(1098 57) rotate(20) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(1140 55) rotate(-12) scale(0.85)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g></svg>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">H</span><div class="nest" data-nest="0"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">E</span><div class="nest" data-nest="1"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">L</span><div class="nest" data-nest="2"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">L</span><div class="nest" data-nest="3"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">O</span><div class="nest" data-nest="4"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      </div>
+      <div class="roost-row"><svg class="bough flip" viewBox="0 0 1200 120" aria-hidden="true"><path d="M0 42Q210 64 420 55T820 54Q1010 48 1172 54.5 1010 58 830 63.5T430 69Q200 82 0 72Z" fill="#4A382C"/><path d="M0 46Q210 67 420 58.5T820 56.5Q1000 52 1150 54.800 1000 55.5 820 59T420 62.5Q210 73 0 57Z" fill="#735641"/><path d="M330 63Q352 82 384 88M716 58Q742 40 774 34" fill="none" stroke="#4A382C" stroke-width="4.5" stroke-linecap="round"/><g transform="translate(383 88) rotate(8) scale(0.85)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(372 85) rotate(58) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#2C5D4C"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(773 34) rotate(-16) scale(0.85)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(764 36) rotate(-66) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#3A7159"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(96 52) rotate(-34) scale(0.8)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#3A7159"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(118 62) rotate(26) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#2C5D4C"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(318 58) rotate(-30) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(505 57) rotate(-36) scale(0.65)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#3A7159"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(700 58) rotate(-28) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#2C5D4C"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(892 57) rotate(-34) scale(0.75)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(1066 55) rotate(-30) scale(0.8)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#3A7159"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(1098 57) rotate(20) scale(0.7)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g><g transform="translate(1140 55) rotate(-12) scale(0.85)"><path d="M0 0C6-9 20-11 32-2 20 8 7 8 0 0Z" fill="#4E8A63"/><path d="M3-.5Q15-2.5 27-2" fill="none" stroke="#1D4A3E" stroke-width="1.2" opacity=".7"/></g></svg>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">T</span><div class="nest" data-nest="5"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">H</span><div class="nest" data-nest="6"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">E</span><div class="nest" data-nest="7"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">R</span><div class="nest" data-nest="8"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      <div class="roost-cell"><span class="roost-letter" aria-hidden="true">E</span><div class="nest" data-nest="9"><svg viewBox="0 0 120 52" aria-hidden="true"><use href="#woven-nest"/></svg></div></div>
+      </div>
     </div>
     <div class="roost-actions"><p class="mono label" data-roost-status aria-live="polite">The nests are waiting.</p><button class="btn btn-ghost" type="button" data-roost-invite>Invite a bird</button></div>
     <div class="foot-bottom"><div><a class="foot-name" href="#top">Saqlain Abbas</a><p class="label">Small tools. Built in public.</p></div><nav class="foot-links" aria-label="Elsewhere"><a href="https://github.com/Razee4315">GitHub <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a><a href="https://www.linkedin.com/in/saqlainrazee/">LinkedIn <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a><a class="up" href="#top">Back to the tree <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6"/></svg></a></nav></div>
@@ -370,9 +386,12 @@
 
 <div class="sky" data-sky aria-hidden="true"></div>
 
-<script src="assets/birds.js?v=45" defer></script>
-<script src="assets/meadow.js?v=45" defer></script>
-<script src="assets/site.js?v=45" defer></script>
+<script src="assets/birds.js?v=47" defer></script>
+<script src="assets/meadow.js?v=47" defer></script>
+<script src="assets/films.js?v=47" defer></script>
+<script src="assets/turns.js?v=47" defer></script>
+<script src="assets/night.js?v=47" defer></script>
+<script src="assets/site.js?v=47" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>

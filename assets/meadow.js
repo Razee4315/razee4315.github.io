@@ -484,8 +484,10 @@
     rabbitUpdate(dt); chicks.forEach(function (c) { chickUpdate(c, dt); }); neighbours(dt);
   }
   function draw() { rabbitDraw(); chicks.forEach(chickDraw); }
+  var skip = false;
   function frame(now) {
     if (!running) return;
+    if (window.__lite && (skip = !skip)) { requestAnimationFrame(frame); return; } // half the frames, same speed
     var dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60; last = now;
     step(dt); draw();
     requestAnimationFrame(frame);

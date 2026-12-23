@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 260" preserveAspectRatio="none">
+  <defs><path id="poplar" d="M0 0l-1-14C-13-16-6-48-6-49Q-4-72 0-74Q5-71 6-47C12-16 6-13 1-13L2 0Z"/><path id="oak" d="M0 0l-1-13-7-7q-17 1-12-13-7-7 8-12-2-10 10-8 9-8 14 5 10-1 8 10 12 12-5 15-3 6-10 4l-4 6 1 13Z"/><g id="grove">
+      <use xlink:href="#poplar" transform="translate(9 -1) scale(.95 .9)"/>
+      <use xlink:href="#poplar" transform="translate(27 0) scale(1.2 1.12)"/>
+      <use xlink:href="#poplar" transform="translate(40 2) scale(.86 .64)"/>
+      <use xlink:href="#oak" transform="translate(70 2) scale(.72)"/>
+    </g></defs>
+  <g fill="#91a58c">
+    <use xlink:href="#grove" transform="translate(75 132) scale(.9)"/>
+    <use xlink:href="#oak" transform="translate(182 132) scale(.74)"/>
+    <use xlink:href="#grove" transform="translate(596 139) scale(.63)"/>
+    <use xlink:href="#grove" transform="translate(1497 111) scale(-.9 .85)"/>
+    <path d="M0 105Q186 114 392 167Q486 158 580 137Q701 109 909 154Q1045 187 1222 143T1600 78V260H0Z"/>
+  </g>
+  <path fill="#ccd0a0" d="M0 115Q180 127 330 163T772 191Q937 165 1265 154T1600 125V260H0Z"/>
+</svg>

@@ -1,5 +1,7 @@
 # 06 Page specs (plus components, assets, content)
 
+> Updated 2026-12-23 (ADR-46 to ADR-49): films replace the plates when scripts run, bands turn like pages on wide screens, and the footer is a sunset followed by the roost at night. Where this file and the log differ, the log wins.
+
 > Brought back in line with the built site on 2026-10-03 (ADR-36 to ADR-39). Where this file and the decision log differ, the log wins.
 
 ## / (index.html)
