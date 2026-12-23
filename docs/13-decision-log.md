@@ -77,6 +77,8 @@
 
 - ADR-52 (owner request, 2026-12-23) Platform lists follow the release files: Vuoom ships for Windows and macOS (v2.8.4), Paperwren for Android, Windows, macOS and Linux (v1.13.0). The hero gains two small facts for people who may want to hire Saqlain: 27,000+ app downloads and 1,100+ GitHub stars, above the tree on wide screens and under the buttons on small ones. Counted on 2026-12-23 over the 45 public, non-fork repositories: 1,176 stars, and 27,300 downloads of installers and packages. Updater manifests, signatures, checksums and updater archives (25,039) are left out. A second count through the GraphQL API gave 27,297. The ten public forks are left out too (41 stars, 10 downloads). Say "downloads", never "people" or "users". Round down, so the text stays true. Asset cache version 48.
 
+- ADR-53 (owner request, 2026-12-23) The hero numbers update themselves. tools/tally.py recounts downloads and stars by the rules of ADR-52 and .github/workflows/tally.yml runs it every Monday (or by hand from the Actions tab). It commits index.html only when a rounded number has grown, never lowers one, changes nothing if any repository cannot be read or the markup has moved, and asks GitHub Pages to rebuild.
+
 ## Performance and accessibility targets
 LCP < 2.5s (h1 text), CLS < 0.1 (all media sized), INP < 200ms (no work in scroll handlers). Contrast: ink on paper 15.5:1; stone on paper 4.7:1; stone on the roost 5.4:1; band copy 5.2:1 to 17:1 (docs/03). Keyboard: skip link, rows are links, Invite is a button, visible focus everywhere, aria-live bird count, aria-label on split headings, no hover-only content on touch.
 

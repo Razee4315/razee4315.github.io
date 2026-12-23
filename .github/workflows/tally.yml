@@ -1,0 +1,33 @@
+name: Tally
+on:
+  schedule:
+    - cron: '47 5 * * 1'   # Mondays: recount downloads and stars for the hero
+  workflow_dispatch:
+permissions:
+  contents: write          # commit index.html when a number has grown
+  pages: write             # commits made by a job do not reliably rebuild the site, so ask for it
+concurrency:
+  group: tally
+jobs:
+  tally:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recount
+        run: python tools/tally.py
+      - name: Commit and publish if a number changed
+        run: |
+          if git diff --quiet -- index.html; then echo "No change this week."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update download and star totals in the hero" -- index.html
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          curl -fsS -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds"
